@@ -188,3 +188,6 @@ zinit cdreplay -q
 zinit light zsh-users/zsh-autosuggestions
 
 zinit light zsh-users/zsh-syntax-highlighting
+
+export AWS_REGION=eu-central-1
+export AWS_PROFILE=coupadev/coupa-sso-aws-bedrock-user
