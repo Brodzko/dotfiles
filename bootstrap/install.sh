@@ -237,6 +237,7 @@ backup_conflicts() {
 PACKAGES=(
     "bat"
     "git"
+    "herdr"
     "htop"
     "launchd"
     "nvim"
@@ -253,7 +254,9 @@ PACKAGES=(
 # machine has no ~/Library/Application Support/Code, so folding would point it
 # at the repo and VSCode would dump History/, workspaceStorage/ and caches into
 # git. --no-folding creates real directories and symlinks only the leaf files.
-NO_FOLDING=("vscode")
+# herdr too: ~/.config/herdr holds its sockets, logs and session snapshots,
+# so only config.toml may point into the repo.
+NO_FOLDING=("vscode" "herdr")
 
 for package in "${PACKAGES[@]}"; do
     if [ ! -d "$DOTFILES_DIR/$package" ]; then
