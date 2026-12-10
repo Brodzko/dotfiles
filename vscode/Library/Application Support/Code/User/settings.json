@@ -165,4 +165,5 @@
   "git.detectWorktrees": true,
   "[typescript]": {},
   "js/ts.experimental.useTsgo": true,
+  "snowflake.connectionsConfigFile": "/Users/martin.brodziansky@rossum.ai/.snowflake/connections.toml",
 }
