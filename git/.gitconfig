@@ -6,6 +6,8 @@ email = martin.brodziansky@gmail.com
 
 [includeIf "gitdir:~/rossum/"]
 path = ~/.gitconfig-rossum
+[includeIf "gitdir:~/coupa/"]
+path = ~/.gitconfig-coupa
 [core]
 pager = env LESS='' delta
 editor = nvim
