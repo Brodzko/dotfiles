@@ -172,3 +172,8 @@ vscode "wesbos.theme-cobalt2"
 vscode "xyc.vscode-mdx-preview"
 vscode "yoavbls.pretty-ts-errors"
 brew "gcalcli"
+
+###############################################################################
+# uv tools                                                                    #
+###############################################################################
+uv "mempalace"
