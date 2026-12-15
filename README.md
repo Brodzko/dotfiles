@@ -106,6 +106,7 @@ Some configurations require manual setup after installation:
    ~/agent-config/scripts/sync.sh
    ```
    Also add `export PATH="$HOME/agent-config/bin:$PATH"` (already in `.zshrc`).
+   For its memory-palace extension, `install.sh` clones `~/transcripts` (SSH) and prewarms the MemPalace embedding model into `~/.cache/chroma`; listing the extension and the `~/transcripts/GLOBAL.md` layer in `~/.pi/agent` is agent-config's job.
 5. **Work/rossum config**: `~/zsh/zsh/work.zsh` is gitignored and intentionally not provisioned. Personal machines load no rossum config; create it manually on a work machine if needed. `.gitconfig` also expects `~/.gitconfig-rossum` for repos under `~/rossum/` (see the `includeIf` block); git silently ignores it when missing.
 6. **Raycast**: import `raycast/*.rayconfig` from Raycast's settings. Not scriptable.
 7. **External displays**: scaling for anything other than the built-in panel.

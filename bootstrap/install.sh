@@ -319,6 +319,42 @@ else
 fi
 
 ###############################################################################
+# pi memory-palace                                                            #
+###############################################################################
+
+# What agent-config's memory-palace extension expects the machine to provide
+# (see its README, "Dotfiles must provide"). gitleaks and `uv tool install
+# mempalace` come from the Brewfile; the pi instance itself is agent-config's
+# business, not ours.
+step "Setting up pi memory-palace..."
+
+# Private repo, SSH auth. An existing clone is never touched.
+TRANSCRIPTS_DIR="$HOME/transcripts"
+if [ -d "$TRANSCRIPTS_DIR" ]; then
+    echo -e "  ${GREEN}✓${NC} ~/transcripts exists"
+elif git clone git@github.com:Brodzko/transcripts.git "$TRANSCRIPTS_DIR"; then
+    echo -e "  Cloned ${GREEN}~/transcripts${NC}"
+else
+    fail "transcripts clone (needs SSH access to github.com:Brodzko/transcripts)"
+fi
+
+# Download the embedding model outside pi; without it the extension keeps
+# recall off. Calls chromadb's default embedding function from the mempalace
+# uv tool env directly, so only ~/.cache/chroma is written: no daemon, no palace.
+ONNX_MODEL_DIR="$HOME/.cache/chroma/onnx_models/all-MiniLM-L6-v2"
+MEMPALACE_PYTHON="$(uv tool dir 2>/dev/null)/mempalace/bin/python"
+if [ -d "$ONNX_MODEL_DIR/onnx" ]; then
+    echo -e "  ${GREEN}✓${NC} MemPalace embedding model cached"
+elif [ ! -x "$MEMPALACE_PYTHON" ]; then
+    fail "MemPalace prewarm: mempalace uv tool missing (did brew bundle install it?)"
+elif "$MEMPALACE_PYTHON" -c "from chromadb.utils.embedding_functions import DefaultEmbeddingFunction as E; E()(['prewarm'])" \
+        && [ -d "$ONNX_MODEL_DIR/onnx" ]; then
+    echo -e "  Downloaded ${GREEN}MemPalace embedding model${NC}"
+else
+    fail "MemPalace prewarm: $ONNX_MODEL_DIR not created"
+fi
+
+###############################################################################
 # iTerm2                                                                      #
 ###############################################################################
 
